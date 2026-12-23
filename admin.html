@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Vendeur — Precious Bookshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f2438;
+      --primary-light: #1a3b5c;
+      --primary-soft: #eef3f8;
+      --accent: #c88a2b;
+      --accent-hover: #a9701a;
+      --bg: #f8f6f2;
+      --card-bg: #ffffff;
+      --text: #1c2430;
+      --text-muted: #5c6878;
+      --border: #e6e0d5;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
+      --success: #15803d;
+      --success-bg: #e7f6ec;
+      --info: #1d4ed8;
+      --info-hover: #1e40af;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(15, 36, 56, 0.07);
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 2px solid var(--accent);
+      box-shadow: 0 4px 18px rgba(15, 36, 56, 0.14);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #e3ae52);
+      color: #0f2438;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 0.74rem; color: #cbd5e1; }
+    .header-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    header a.nav-btn, header button.nav-btn {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background 0.18s;
+    }
+    header a.nav-btn:hover, header button.nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .container { max-width: 1260px; margin: 26px auto; padding: 0 16px 64px; }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-family: var(--font-display);
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    /* Login */
+    .login-box {
+      max-width: 430px;
+      margin: 64px auto;
+      padding: 30px 26px;
+    }
+    .login-box h2 {
+      font-family: var(--font-display);
+      color: var(--primary);
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .login-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fdfcfa;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(15, 36, 56, 0.08);
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: background 0.18s, transform 0.12s, border-color 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-light); }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-info:hover:not(:disabled) { background: var(--info-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 7px 10px; font-size: 0.78rem; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .login-feedback {
+      font-size: 0.84rem;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .login-feedback.error {
+      display: block;
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .login-feedback.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .form-grid input { margin-bottom: 0; }
+    .form-textarea { margin-top: 10px; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .filter-check:hover { border-color: var(--accent); }
+    .filter-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+    .admin-search { width: 260px; max-width: 100%; margin: 0; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-tile {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(15, 36, 56, 0.04);
+    }
+    .stat-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-value { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .stat-value.warn { color: #b45309; }
+    .stat-value.ok { color: var(--success); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f5f2ec;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: #fcfaf6; }
+    tbody tr:last-child td { border-bottom: none; }
+    .inline-input { width: 98px; padding: 7px 8px; margin: 0; font-size: 0.84rem; }
+    .url-input { width: 190px; padding: 7px 8px; margin: 0; font-size: 0.8rem; }
+    .cover-cell { width: 54px; }
+    .cover-thumb {
+      width: 40px;
+      height: 56px;
+      object-fit: contain;
+      padding: 2px;
+      border-radius: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .cover-placeholder {
+      width: 40px;
+      height: 56px;
+      border-radius: 5px;
+      background: #f1ede5;
+      border: 1px dashed #d6ccba;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .cat-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .empty-row td {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+    .status-msg { font-size: 0.86rem; font-weight: 600; color: var(--success); margin-top: 10px; min-height: 1.2em; }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 12px 48px; margin-top: 18px; }
+      .card { padding: 16px; }
+      .login-box { margin: 32px auto; padding: 24px 18px; }
+      .toolbar-controls { width: 100%; }
+      .admin-search { width: 100%; }
+      .filter-check { width: 100%; }
+      .actions-bar { width: 100%; }
+      .actions-bar .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">PB</span>
+        <div>
+          <div class="brand-title">Precious Bookshop</div>
+          <div class="brand-sub">Espace Vendeur &amp; Gestion du catalogue</div>
+        </div>
+      </a>
+      <div class="header-nav">
+        <a class="nav-btn" href="index.html">Voir la boutique</a>
+        <button id="logoutBtn" class="nav-btn hidden" type="button">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Login -->
+    <div id="loginView" class="card login-box">
+      <h2>Connexion Vendeur</h2>
+      <p class="login-sub">Accédez à la gestion des prix, stocks et couvertures.</p>
+      <form id="loginForm">
+        <label class="field-label" for="email">Adresse e-mail</label>
+        <input type="email" id="email" placeholder="ex: vendeur@precious-bookshop.com" autocomplete="email" required />
+        <label class="field-label" for="password">Mot de passe</label>
+        <input type="password" id="password" placeholder="Votre mot de passe" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Se connecter</button>
+        <button type="button" id="resetPasswordBtn" class="btn btn-outline" style="width:100%;margin-top:10px;">
+          Définir / Réinitialiser mon mot de passe
+        </button>
+        <p id="loginFeedback" class="login-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardView" class="hidden">
+      <div class="stats-row" aria-label="Résumé du catalogue">
+        <div class="stat-tile">
+          <div class="stat-label">Total des livres</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Avec couverture</div>
+          <div class="stat-value ok" id="statWithCover">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Sans couverture</div>
+          <div class="stat-value warn" id="statMissingCover">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Ajouter un nouveau livre</h3>
+        <form id="addBookForm">
+          <div class="form-grid">
+            <input type="text" id="newTitle" placeholder="Titre du livre *" required />
+            <input type="text" id="newAuthor" placeholder="Auteur" />
+            <input type="text" id="newCategory" placeholder="Catégorie" />
+            <input type="number" id="newPrice" placeholder="Prix (FCFA)" min="0" />
+            <input type="number" id="newStock" placeholder="Stock" min="0" />
+            <input type="url" id="newImage" placeholder="URL image (optionnel)" />
+          </div>
+          <textarea id="newDesc" class="form-textarea" rows="2" placeholder="Description courte (optionnel)"></textarea>
+          <button type="submit" class="btn btn-success">Ajouter au catalogue</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h3 id="countTitle">Catalogue (0 livres)</h3>
+          <div class="toolbar-controls">
+            <label class="filter-check">
+              <input type="checkbox" id="missingCoverOnly" />
+              Sans couverture uniquement
+            </label>
+            <input type="text" id="adminSearch" class="admin-search" placeholder="Filtrer par titre/catégorie..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Img</th>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Prix (FCFA)</th>
+                <th>Stock</th>
+                <th>URL Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      addDoc,
+      doc,
+      updateDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBPwTxoK_JK0hUR6QInGzigZdrxdYQNlPU",
+      authDomain: "precious-bookshop.firebaseapp.com",
+      projectId: "precious-bookshop",
+      storageBucket: "precious-bookshop.firebasestorage.app",
+      messagingSenderId: "351357145162",
+      appId: "1:351357145162:web:c01d4f7f4ee380d4d6d6b3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let books = [];
+    let unsub = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function isValidHttpUrl(url) {
+      return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+    }
+    function setLoginFeedback(type, message) {
+      const el = document.getElementById("loginFeedback");
+      el.className = "login-feedback" + (type ? ` ${type}` : "");
+      el.textContent = message;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      const logged = !!user;
+      document.getElementById("loginView").classList.toggle("hidden", logged);
+      document.getElementById("dashboardView").classList.toggle("hidden", !logged);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
+      if (logged) {
+        unsub = onSnapshot(collection(db, "books"), (snap) => {
+          books = snap.docs.map(d => ({ docId: d.id, ...d.data() })).sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+          renderTable();
+        });
+      } else if (unsub) { unsub(); unsub = null; }
+    });
+
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      setLoginFeedback("", "");
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("email").value.trim(), document.getElementById("password").value);
+      } catch {
+        setLoginFeedback("error", "E-mail ou mot de passe incorrect.");
+      }
+    };
+
+    document.getElementById("resetPasswordBtn").onclick = async () => {
+      const email = document.getElementById("email").value.trim();
+      const btn = document.getElementById("resetPasswordBtn");
+      if (!email) {
+        setLoginFeedback("error", "Veuillez saisir votre adresse e-mail dans le champ ci-dessus avant de demander un lien.");
+        document.getElementById("email").focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setLoginFeedback("error", "L'adresse e-mail saisie semble invalide.");
+        document.getElementById("email").focus();
+        return;
+      }
+      btn.disabled = true;
+      setLoginFeedback("", "");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setLoginFeedback("success", `Un lien de définition / réinitialisation a été envoyé à ${email}. Vérifiez aussi vos courriers indésirables (spam).`);
+      } catch (err) {
+        let msg = "Impossible d'envoyer l'e-mail de réinitialisation. Vérifiez l'adresse et réessayez.";
+        if (err?.code === "auth/invalid-email") msg = "Adresse e-mail invalide.";
+        else if (err?.code === "auth/user-not-found") msg = "Aucun compte vendeur trouvé pour cette adresse e-mail.";
+        else if (err?.code === "auth/too-many-requests") msg = "Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.";
+        setLoginFeedback("error", msg);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+    document.getElementById("addBookForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "books"), {
+        title: document.getElementById("newTitle").value.trim(),
+        author: document.getElementById("newAuthor").value.trim(),
+        category: document.getElementById("newCategory").value.trim() || "Autres",
+        price: Number(document.getElementById("newPrice").value) || 0,
+        stock: document.getElementById("newStock").value === "" ? null : Number(document.getElementById("newStock").value),
+        image: document.getElementById("newImage").value.trim(),
+        description: document.getElementById("newDesc").value.trim()
+      });
+      e.target.reset();
+    };
+
+    function renderTable() {
+      const q = document.getElementById("adminSearch").value.toLowerCase().trim();
+      const missingOnly = document.getElementById("missingCoverOnly").checked;
+      const withImgCount = books.filter(b => isValidHttpUrl(b.image)).length;
+      const missingCount = books.length - withImgCount;
+
+      document.getElementById("statTotal").textContent = books.length;
+      document.getElementById("statWithCover").textContent = withImgCount;
+      document.getElementById("statMissingCover").textContent = missingCount;
+
+      const filtered = books.filter(b => {
+        if (missingOnly && isValidHttpUrl(b.image)) return false;
+        if (q && !`${b.title || ""} ${b.author || ""} ${b.category || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("countTitle").textContent = `Catalogue (${filtered.length} / ${books.length} livres — ${withImgCount} avec couverture)`;
+      const tbody = document.getElementById("booksTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="7">${missingOnly ? "Tous les livres affichés ont déjà une couverture valide." : "Aucun livre ne correspond à votre recherche."}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const hasValid = isValidHttpUrl(b.image);
+        const thumb = hasValid
+          ? `<img class="cover-thumb" src="${escapeHtml(b.image.trim())}" alt="" loading="lazy" />`
+          : `<div class="cover-placeholder">—</div>`;
+        return `
+        <tr>
+          <td class="cover-cell">${thumb}</td>
+          <td><strong>${escapeHtml(b.title || "")}</strong><br><small style="color:#5c6878">${escapeHtml(b.author || "")}</small></td>
+          <td><span class="cat-tag">${escapeHtml(b.category || "Autres")}</span></td>
+          <td><input class="inline-input" type="number" min="0" value="${b.price || ""}" data-price="${escapeHtml(b.docId)}" /></td>
+          <td><input class="inline-input" type="number" min="0" value="${b.stock ?? ""}" data-stock="${escapeHtml(b.docId)}" /></td>
+          <td><input class="url-input" type="url" placeholder="https://..." value="${escapeHtml(b.image || "")}" data-img="${escapeHtml(b.docId)}" /></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-primary" type="button" style="padding:7px 10px;font-size:0.78rem;" data-save="${escapeHtml(b.docId)}">Sauver</button>
+            <button class="btn btn-danger" type="button" data-del="${escapeHtml(b.docId)}">Suppr.</button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll(".cover-thumb").forEach(img => {
+        img.addEventListener("error", () => {
+          const ph = document.createElement("div");
+          ph.className = "cover-placeholder";
+          ph.textContent = "Err";
+          img.replaceWith(ph);
+        });
+      });
+
+      tbody.querySelectorAll("[data-save]").forEach(btn => btn.onclick = async () => {
+        const id = btn.dataset.save;
+        const pVal = tbody.querySelector(`[data-price="${id}"]`).value;
+        const sVal = tbody.querySelector(`[data-stock="${id}"]`).value;
+        const iVal = tbody.querySelector(`[data-img="${id}"]`).value.trim();
+        await updateDoc(doc(db, "books", id), {
+          price: pVal === "" ? 0 : Number(pVal),
+          stock: sVal === "" ? null : Number(sVal),
+          image: iVal
+        });
+        btn.textContent = "OK ✓";
+        setTimeout(() => btn.textContent = "Sauver", 1200);
+      });
+      tbody.querySelectorAll("[data-del]").forEach(btn => btn.onclick = async () => {
+        if (confirm("Supprimer ce livre ?")) await deleteDoc(doc(db, "books", btn.dataset.del));
+      });
+    }
+    document.getElementById("adminSearch").oninput = renderTable;
+    document.getElementById("missingCoverOnly").onchange = renderTable;
+  </script>
+</body>
+</html>
