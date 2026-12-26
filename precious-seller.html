@@ -3,491 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#10243A" />
-  <meta name="description" content="Catalogue en ligne Precious Bookshop — Livres en anglais et développement personnel au Bénin. Commandez directement sur WhatsApp." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:site_name" content="Precious Bookshop" />
-  <meta property="og:title" content="Precious Bookshop — Livres en anglais au Bénin" />
-  <meta property="og:description" content="Parcourez nos livres en anglais (en stock ou sur commande), composez votre panier et envoyez votre commande directement sur WhatsApp." />
-  <meta property="og:url" content="https://jeremi123456.github.io/precious-bookshop/" />
-  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243A'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23FFC72C'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%2310243A'%3EPB%3C/text%3E%3C/svg%3E" />
-  <title>Precious Bookshop — Catalogue en ligne</title>
+  <title>Espace vendeur — Precious Bookshop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,600;0,700;0,800;1,500&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600;700;800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #10243A;
-      --primary-light: #1a3756;
-      --primary-soft: #e7ecf0;
-      --accent: #FFC72C;
-      --accent-hover: #f0b718;
-      --bg: #E7ECF0;
-      --card-bg: #FFFFFF;
-      --text: #10243A;
-      --text-muted: #526273;
-      --border: #d5dde4;
-      --wa: #0F7F45;
-      --wa-hover: #0b6637;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 2px 6px rgba(16, 36, 58, 0.05);
-      --shadow: 0 8px 20px rgba(16, 36, 58, 0.08);
-      --shadow-hover: 0 18px 34px rgba(16, 36, 58, 0.14);
-      --font-display: "Besley", Georgia, serif;
-      --font-body: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    :root{--primary:#10243A;--primary-light:#1a3756;--primary-soft:#e7ecf0;--accent:#FFC72C;--accent-hover:#f0b718;--bg:#E7ECF0;--text:#10243A;--text-muted:#526273;--border:#d5dde4;--success:#0F7F45;--danger:#b91c1c;--danger-bg:#fee2e2;--radius:12px;--radius-sm:8px;--shadow-sm:0 2px 8px rgba(16,36,58,.05);--shadow:0 10px 26px rgba(16,36,58,.1);--font-display:"Besley",Georgia,serif;--font-body:"Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ease-out:cubic-bezier(.22,1,.36,1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 85% 15%,rgba(255,199,44,.18),transparent 40%),var(--primary)}
+    .login-card{background:#fff;width:100%;max-width:400px;padding:32px 26px;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+    .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--primary);font-family:var(--font-display);font-weight:800;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .login-brand h1{font-family:var(--font-display);font-size:1.25rem;line-height:1.15}
+    .login-brand p{font-size:.78rem;color:var(--text-muted)}
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideInRight {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes badgeBump {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.38); }
-      100% { transform: scale(1); }
-    }
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px}
+    .input,.select,.textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;background:#f8fafc;color:var(--text);outline:none}
+    .input:focus,.select:focus,.textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(16,36,58,.08)}
+    .textarea{min-height:100px;resize:vertical}
 
-    header {
-      background: rgba(16, 36, 58, 0.96);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(16, 36, 58, 0.16);
-    }
-    .header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-    .brand-mark {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: var(--accent); color: var(--primary);
-      font-family: var(--font-display); font-weight: 800; font-size: 1.05rem;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: transform 0.35s var(--ease-spring);
-    }
-    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); }
-    .brand-text h1 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; line-height: 1.15; }
-    .brand-text p { font-size: 0.72rem; color: #cbd5e1; }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .nav-link {
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc; text-decoration: none; padding: 7px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap; transition: background 0.2s, transform 0.2s var(--ease-out);
-    }
-    .nav-link:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
-    .cart-btn {
-      background: var(--accent); color: var(--primary); border: none;
-      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
-      font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      transition: background 0.2s, transform 0.2s var(--ease-spring), box-shadow 0.2s;
-    }
-    .cart-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255, 199, 44, 0.3); }
-    .cart-btn:active { transform: scale(0.95); }
-    .cart-count {
-      background: var(--primary); color: #fff; border-radius: 999px;
-      min-width: 22px; height: 22px; padding: 0 6px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 800;
-    }
-    .cart-count.bump { animation: badgeBump 0.38s var(--ease-spring); }
+    .cover-upload-box{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);background:#f8fafc}
+    .cover-preview{width:64px;height:90px;border-radius:6px;background:var(--primary-soft);border:1px solid var(--border);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--text-muted);text-align:center;padding:4px}
+    .cover-preview img{width:100%;height:100%;object-fit:cover}
+    .cover-upload-actions{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+    .cover-btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .file-input-hidden{display:none}
 
-    .hero {
-      background: radial-gradient(circle at 88% 18%, rgba(255, 199, 44, 0.14), transparent 36%), var(--primary);
-      color: #fff; padding: 32px 16px 42px; border-bottom: 4px solid var(--accent);
-      position: relative; overflow: hidden;
-    }
-    .hero-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .hero h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.18; max-width: 720px; animation: fadeUp 0.65s var(--ease-out) both; }
-    .hero h2 span { color: var(--accent); }
-    .hero-desc { color: #dce4ec; font-size: 0.95rem; max-width: 600px; animation: fadeUp 0.65s var(--ease-out) 0.1s both; }
-    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; animation: fadeUp 0.65s var(--ease-out) 0.2s both; }
-    .hero-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 700; text-decoration: none;
-      transition: transform 0.2s var(--ease-spring), background 0.2s, box-shadow 0.2s;
-    }
-    .hero-btn:hover { transform: translateY(-2px); }
-    .hero-btn:active { transform: scale(0.96); }
-    .hero-btn-primary { background: var(--accent); color: var(--primary); box-shadow: 0 4px 14px rgba(255, 199, 44, 0.25); }
-    .hero-btn-primary:hover { background: var(--accent-hover); box-shadow: 0 8px 20px rgba(255, 199, 44, 0.35); }
-    .hero-btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
-    .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn{padding:10px 16px;border-radius:var(--radius-sm);font-size:.86rem;font-weight:700;font-family:inherit;cursor:pointer;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-primary:hover:not(:disabled){background:var(--primary-light)}
+    .btn-accent{background:var(--accent);color:var(--primary)}
+    .btn-accent:hover{background:var(--accent-hover)}
+    .btn-success{background:var(--success);color:#fff}
+    .btn-outline{background:#fff;border-color:var(--border);color:var(--primary)}
+    .btn-danger-ghost{background:transparent;color:var(--danger);border-color:#fecaca}
+    .btn-danger-ghost:hover{background:var(--danger-bg)}
+    .btn-link{background:none;border:none;color:var(--text-muted);font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;padding:4px 0}
+    .btn-link:hover{color:var(--primary);text-decoration:underline}
 
-    main { flex: 1; max-width: 1240px; width: 100%; margin: -18px auto 0; padding: 0 16px 56px; }
+    .app-screen{display:none;min-height:100vh;flex-direction:column}
+    .app-screen.active{display:flex}
+    header{background:var(--primary);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 4px 16px rgba(16,36,58,.16)}
+    .header-inner{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .header-brand{display:flex;align-items:center;gap:10px}
+    .header-brand h1{font-family:var(--font-display);font-size:1.15rem;line-height:1.1}
+    .header-brand small{font-size:.72rem;color:var(--accent);font-weight:700}
+    .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .header-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+    .header-btn:hover{background:rgba(255,255,255,.22)}
+    main{max-width:1200px;width:100%;margin:0 auto;padding:20px 16px 56px;flex:1}
 
-    .toolbar {
-      background: var(--card-bg); padding: 16px; border-radius: var(--radius);
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 20px;
-      display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.6s var(--ease-out) 0.22s both;
-    }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .search-wrap { position: relative; flex: 1; min-width: 220px; }
-    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-    .search-input {
-      width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm); font-size: 0.92rem; font-family: inherit;
-      background: #f8fafc; color: var(--text); outline: none;
-      appearance: none; -webkit-appearance: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .search-input::-webkit-search-cancel-button { cursor: pointer; }
-    .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(16, 36, 58, 0.08); }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .toggle-chip {
-      display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 600;
-      color: var(--primary); cursor: pointer; user-select: none; padding: 8px 12px;
-      border-radius: var(--radius-sm); background: var(--primary-soft); border: 1px solid var(--border);
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-    }
-    .toggle-chip:hover { border-color: var(--primary); }
-    .toggle-chip:active { transform: scale(0.96); }
-    .toggle-chip input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+    .top-bar{background:#fff;padding:16px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+    .search-add-row{display:flex;gap:10px;flex-wrap:wrap}
+    .search-add-row .input{flex:1;min-width:210px;width:auto}
+    .tabs-row{display:flex;flex-wrap:wrap;gap:8px}
+    .tab-pill{background:var(--primary-soft);color:var(--primary);border:1px solid var(--border);padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+    .tab-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 
-    .categories-bar { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cat-pill {
-      background: #f1f4f7; color: var(--primary); border: 1px solid var(--border);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      font-family: inherit; cursor: pointer; transition: all 0.2s var(--ease-out);
-    }
-    .cat-pill:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .cat-pill:active { transform: scale(0.94); }
-    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(16, 36, 58, 0.18); }
+    .books-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+    .book-row{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-sm);cursor:pointer}
+    .book-row:hover{box-shadow:var(--shadow);border-color:#b5c3d0}
+    .thumb{width:58px;height:82px;border-radius:6px;background:var(--primary-soft);border:1px solid var(--border);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.72rem;font-weight:700;color:var(--text-muted);text-align:center;padding:4px}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .row-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+    .row-title{font-weight:700;font-size:.94rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .row-meta{font-size:.78rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .row-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .badge{font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px}
+    .badge-stock{background:var(--accent)}
+    .badge-zero{background:#f1f4f7;color:var(--text-muted)}
+    .badge-price{background:var(--primary-soft)}
+    .badge-noprice{background:#fef3c7;color:#92400e}
+    .empty-state{grid-column:1/-1;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--text-muted)}
 
-    .results-info {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.84rem; font-weight: 600; color: var(--text-muted); margin-bottom: 14px;
-      flex-wrap: wrap; gap: 6px;
-    }
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(16,36,58,.55);z-index:60;display:none}
+    .drawer-backdrop.open{display:flex;justify-content:flex-end;animation:fadeIn .2s ease}
+    .drawer{background:#fff;width:100%;max-width:440px;height:100%;height:100dvh;display:flex;flex-direction:column;animation:slideIn .34s var(--ease-out)}
+    .drawer-header{padding:16px 20px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:space-between}
+    .drawer-header h2{font-family:var(--font-display);font-size:1.15rem}
+    .drawer-close{background:rgba(255,255,255,.14);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+    .drawer-body{flex:1;overflow-y:auto;padding:18px 20px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .helper{font-size:.74rem;color:var(--text-muted);margin-top:4px}
+    .drawer-footer{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);background:#f5f7f9;display:flex;gap:10px;justify-content:space-between}
 
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-    .book-card {
-      background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
-      opacity: 0; transform: translateY(18px);
-      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.25s;
-    }
-    .book-card.visible { animation: fadeUp 0.48s var(--ease-out) forwards; }
-    .book-card:hover { transform: translateY(-5px) !important; box-shadow: var(--shadow-hover); border-color: #bcc8d4; }
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--primary);color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:700;box-shadow:0 12px 28px rgba(16,36,58,.28);z-index:100;opacity:0;pointer-events:none;transition:.3s var(--ease-out);width:max-content;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    button:focus-visible,a:focus-visible,.book-row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-    .book-cover {
-      height: 210px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
-      color: #fff; position: relative; overflow: hidden; background: #f8fafc; border-bottom: 1px solid var(--border);
-    }
-    .book-cover img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-      background: #f8fafc; padding: 6px; z-index: 2; opacity: 0;
-      transition: opacity 0.3s ease, transform 0.45s var(--ease-out);
-    }
-    .book-cover.has-cover img { opacity: 1; }
-    .book-card:hover .book-cover.has-cover img { transform: scale(1.055); }
-    .cover-cat {
-      position: relative; z-index: 3; align-self: flex-start;
-      background: rgba(16, 36, 58, 0.84); color: #fff; padding: 3px 9px;
-      border-radius: 999px; font-size: 0.67rem; font-weight: 700;
-    }
-    .cover-title {
-      font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.25;
-      position: relative; z-index: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .book-cover.has-cover .cover-title { display: none; }
-
-    .book-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 5px; }
-    .book-title {
-      font-size: 0.96rem; font-weight: 700; color: var(--primary); line-height: 1.3;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .book-author { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .book-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
-    .price { font-size: 0.95rem; font-weight: 800; color: var(--primary); padding: 3px 8px; border-radius: 6px; }
-    .price.in-stock { background: var(--accent); color: var(--primary); }
-    .price.missing { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); padding-left: 0; }
-    .stock-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
-    .stock-label.ok { color: var(--primary); }
-
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
-    .btn {
-      padding: 9px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 700;
-      font-family: inherit; cursor: pointer; border: 1.5px solid transparent;
-      transition: background 0.18s, border-color 0.18s, transform 0.15s var(--ease-spring);
-    }
-    .btn:active { transform: scale(0.94); }
-    .btn-outline { background: #fff; border-color: var(--border); color: var(--primary); }
-    .btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-light); }
-    .btn-order { background: #fff; border-color: var(--primary); color: var(--primary); }
-    .btn-order:hover { background: var(--primary-soft); }
-
-    .state-box {
-      background: var(--card-bg); padding: 44px 20px; border-radius: var(--radius);
-      border: 1px solid var(--border); text-align: center; color: var(--text-muted); animation: fadeIn 0.3s ease;
-    }
-    .state-box h3 { color: var(--primary); margin-bottom: 6px; font-family: var(--font-display); }
-    .loading-bar {
-      height: 4px; width: 140px; margin: 14px auto 0; border-radius: 999px;
-      background: linear-gradient(90deg, #e7ecf0 25%, #FFC72C 50%, #e7ecf0 75%);
-      background-size: 200% 100%; animation: shimmer 1.2s infinite linear;
-    }
-
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px);
-      background: var(--primary); color: #fff; padding: 11px 18px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 700; box-shadow: 0 12px 28px rgba(16, 36, 58, 0.28);
-      z-index: 100; opacity: 0; pointer-events: none;
-      transition: transform 0.38s var(--ease-spring), opacity 0.25s ease;
-      width: max-content; max-width: 90vw; text-align: center;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .modal-backdrop, .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(16, 36, 58, 0.56);
-      backdrop-filter: blur(3px); z-index: 60; display: none;
-    }
-    .modal-backdrop.open { display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease; }
-    .drawer-backdrop.open { display: flex; justify-content: flex-end; z-index: 70; animation: fadeIn 0.2s ease; }
-
-    .modal {
-      background: #fff; border-radius: 14px; max-width: 520px; width: 100%;
-      padding: 22px; position: relative; max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(16, 36, 58, 0.25); animation: popIn 0.32s var(--ease-out);
-    }
-    .modal-close {
-      position: absolute; top: 12px; right: 12px; background: var(--primary-soft); color: var(--primary);
-      border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.25rem; cursor: pointer;
-      transition: background 0.15s, transform 0.2s;
-    }
-    .modal-close:hover { background: #d6e0e8; transform: rotate(90deg); }
-    .modal-cover-wrap {
-      height: 200px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; padding: 10px; margin-bottom: 14px;
-    }
-    .modal-cover-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .modal h2 { font-family: var(--font-display); color: var(--primary); font-size: 1.35rem; padding-right: 32px; margin-bottom: 4px; }
-    .modal .desc {
-      margin: 14px 0 18px; font-size: 0.9rem; color: var(--text);
-      background: var(--primary-soft); padding: 12px; border-radius: 8px;
-      white-space: pre-line;
-    }
-
-    .drawer {
-      background: #fff; width: 100%; max-width: 420px; height: 100%; height: 100dvh;
-      display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(16, 36, 58, 0.22);
-      animation: slideInRight 0.34s var(--ease-out);
-    }
-    .drawer-header { padding: 16px 20px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; }
-    .drawer-header h3 { font-family: var(--font-display); font-size: 1.15rem; }
-    .drawer-header button {
-      background: rgba(255, 255, 255, 0.14); border: none; color: #fff;
-      width: 34px; height: 34px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
-      transition: background 0.15s, transform 0.2s;
-    }
-    .drawer-header button:hover { background: rgba(255, 255, 255, 0.25); transform: rotate(90deg); }
-    .drawer-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
-    .cart-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-      background: #fff; display: flex; flex-direction: column; gap: 8px; animation: fadeUp 0.28s var(--ease-out);
-    }
-    .cart-item-top, .cart-item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .cart-item-top strong { color: var(--primary); font-size: 0.9rem; line-height: 1.25; }
-    .cart-item-status { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
-    .cart-item-status.in-stock { display: inline-block; background: var(--accent); color: var(--primary); padding: 2px 6px; border-radius: 4px; }
-    .cart-item-remove { background: none; border: none; color: #b91c1c; cursor: pointer; font-size: 0.78rem; font-weight: 600; font-family: inherit; }
-    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
-    .qty-ctrl button {
-      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border);
-      background: #fff; color: var(--primary); cursor: pointer; font-weight: 700; font-size: 1rem;
-      transition: background 0.15s, transform 0.15s;
-    }
-    .qty-ctrl button:active:not(:disabled) { transform: scale(0.88); }
-    .qty-ctrl button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .qty-ctrl span { font-weight: 700; min-width: 18px; text-align: center; }
-    .drawer-footer {
-      border-top: 1px solid var(--border);
-      padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
-      background: #f5f7f9; display: flex; flex-direction: column; gap: 9px;
-    }
-    .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-    .form-field { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; background: #fff; outline: none; transition: border-color 0.2s; }
-    .form-field:focus { border-color: var(--primary); }
-    .btn-whatsapp {
-      background: var(--wa); color: #fff; border: none; padding: 13px; border-radius: 8px;
-      font-size: 0.95rem; font-weight: 700; font-family: inherit; cursor: pointer;
-      transition: background 0.2s, transform 0.18s var(--ease-spring), box-shadow 0.2s;
-    }
-    .btn-whatsapp:hover:not(:disabled) { background: var(--wa-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 127, 69, 0.28); }
-    .btn-whatsapp:active:not(:disabled) { transform: scale(0.97); }
-    .btn-whatsapp:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-
-    .wa-confirm-box {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
-      padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px;
-      animation: popIn 0.3s var(--ease-out);
-    }
-    .wa-confirm-box h4 { color: var(--primary); font-family: var(--font-display); }
-
-    footer { background: var(--primary); color: #cbd5e1; text-align: center; padding: 20px 16px; font-size: 0.82rem; border-top: 3px solid var(--accent); }
-    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
-
-    @media (max-width: 640px) {
-      .brand-text p, .wa-text-full { display: none; }
-      .books-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-      .book-body { padding: 11px; }
-      .card-actions { grid-template-columns: 1fr; }
-      .drawer { max-width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .book-card { opacity: 1 !important; transform: none !important; }
-    }
+    @media (max-width:600px){.books-list,.grid-2{grid-template-columns:1fr}.drawer{max-width:100%}}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Accueil Precious Bookshop">
-        <span class="brand-mark" aria-hidden="true">PB</span>
-        <div class="brand-text">
-          <h1>Precious Bookshop</h1>
-          <p>Livres en anglais &amp; Développement personnel — Bénin</p>
-        </div>
-      </a>
-      <nav class="header-actions" aria-label="Navigation principale">
-        <a class="nav-link" href="https://wa.me/22961763010" target="_blank" rel="noopener">
-          <span class="wa-text-full">WhatsApp :</span> +229 61763010
-        </a>
-        <button class="cart-btn" id="openCartBtn" type="button">
-          Panier <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </nav>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <h2>Des livres inspirants pour <span>apprendre, grandir et entreprendre</span>.</h2>
-      <p class="hero-desc">
-        Choisissez vos livres en anglais ici (en stock ou sur commande), composez votre panier et envoyez votre commande directement sur WhatsApp.
-      </p>
-      <div class="hero-cta-row">
-        <a class="hero-btn hero-btn-primary" href="#catalogue">Voir les livres</a>
-        <a class="hero-btn hero-btn-ghost" href="https://wa.me/22961763010?text=Bonjour%20Precious%20Bookshop%2C%20j%27aimerais%20avoir%20des%20informations%20sur%20vos%20livres." target="_blank" rel="noopener">
-          Nous écrire
-        </a>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">PB</span>
+        <div><h1>Precious Bookshop</h1><p>Espace vendeur</p></div>
       </div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Adresse e-mail</label>
+          <input class="input" id="loginEmail" type="email" autocomplete="username" required placeholder="exemple@email.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Mot de passe</label>
+          <input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;padding:12px" id="loginBtn">Se connecter</button>
+        <div style="margin-top:12px;text-align:center">
+          <button type="button" class="btn-link" id="resetPassBtn">Mot de passe oublié ?</button>
+        </div>
+        <p id="loginError" role="alert" style="color:var(--danger);font-size:.82rem;margin-top:10px;text-align:center"></p>
+      </form>
     </div>
   </section>
 
-  <main id="catalogue">
-    <section class="toolbar" aria-label="Recherche et filtres">
-      <div class="search-row">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">&#128269;</span>
-          <input type="search" id="searchInput" class="search-input" aria-label="Rechercher un livre" placeholder="Titre, auteur ou rayon..." />
+  <div class="app-screen" id="appScreen">
+    <header>
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="brand-mark" style="width:34px;height:34px;font-size:1rem">PB</span>
+          <div><h1>Espace vendeur</h1><small>Precious Bookshop</small></div>
         </div>
-        <div class="filter-chips">
-          <label class="toggle-chip">
-            <input type="checkbox" id="inStockOnlyToggle" />
-            En stock
-          </label>
-          <label class="toggle-chip">
-            <input type="checkbox" id="pricedOnlyToggle" />
-            Prix affiché
-          </label>
+        <div class="header-actions">
+          <a class="header-btn" href="index.html" target="_blank" rel="noopener">Voir la boutique</a>
+          <button class="header-btn" id="logoutBtn" type="button">Déconnexion</button>
         </div>
       </div>
-      <div class="categories-bar" id="categoriesBar"></div>
-    </section>
-
-    <div class="results-info">
-      <span id="resultsCount">Connexion au catalogue...</span>
-      <span>Tri : <strong>en stock d'abord</strong></span>
-    </div>
-    <div id="catalogContainer">
-      <div class="state-box">
-        <h3>Chargement du catalogue...</h3>
-        <p>Un instant, nos ouvrages arrivent.</p>
-        <div class="loading-bar"></div>
+    </header>
+    <main>
+      <section class="top-bar">
+        <div class="search-add-row">
+          <input class="input" id="searchInput" type="search" aria-label="Rechercher" placeholder="Rechercher un titre, auteur ou rayon..." />
+          <button class="btn btn-accent" id="addBookBtn" type="button">+ Ajouter un livre</button>
+        </div>
+        <div class="tabs-row">
+          <button class="tab-pill active" type="button" data-filter="all">Tous (0)</button>
+          <button class="tab-pill" type="button" data-filter="instock">En stock (0)</button>
+          <button class="tab-pill" type="button" data-filter="zero">Stock à zéro (0)</button>
+          <button class="tab-pill" type="button" data-filter="noprice">Sans prix (0)</button>
+        </div>
+      </section>
+      <div class="books-list" id="booksList">
+        <div class="empty-state">Chargement du catalogue...</div>
       </div>
-    </div>
-  </main>
-
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="Détails du livre">
-    <div class="modal">
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Fermer">&times;</button>
-      <div id="modalContent"></div>
-    </div>
+    </main>
   </div>
 
-  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Votre panier">
+  <div class="drawer-backdrop" id="editDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer">
       <div class="drawer-header">
-        <h3>Votre panier</h3>
-        <button id="closeCartBtn" type="button" aria-label="Fermer le panier">&times;</button>
+        <h2 id="drawerTitle">Modifier le livre</h2>
+        <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Fermer">&times;</button>
       </div>
-      <div class="drawer-items" id="cartItems"></div>
-      <div class="drawer-footer" id="cartFooter">
-        <div class="total-row"><span>Total estimé</span><span id="cartTotal">0 FCFA</span></div>
-        <input type="text" id="custName" class="form-field" placeholder="Nom complet *" />
-        <input type="text" id="custCity" class="form-field" placeholder="Ville et quartier *" />
-        <input type="text" id="custNote" class="form-field" placeholder="Note (facultatif)" />
-        <button class="btn-whatsapp" id="checkoutBtn" type="button" disabled>Commander sur WhatsApp</button>
+      <div class="drawer-body">
+        <form id="bookForm">
+          <input type="hidden" id="bookId" />
+
+          <div class="field">
+            <label>Couverture du livre</label>
+            <div class="cover-upload-box">
+              <div class="cover-preview" id="coverPreview">Aucune photo</div>
+              <div class="cover-upload-actions">
+                <input type="file" id="bookImageFile" class="file-input-hidden" accept="image/*" />
+                <div class="cover-btn-row">
+                  <button class="btn btn-outline" type="button" id="pickImageBtn" style="padding:8px 12px;font-size:.82rem;">Choisir une photo</button>
+                  <button class="btn btn-danger-ghost" type="button" id="removeImageBtn" style="padding:8px 12px;font-size:.82rem;display:none">Retirer</button>
+                </div>
+                <div class="helper" id="imageStatus">PNG, JPG ou WebP — compressée automatiquement (WebP / JPEG).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bookTitle">Titre du livre *</label>
+            <input class="input" id="bookTitle" required placeholder="Ex : Atomic Habits" />
+          </div>
+          <div class="field">
+            <label for="bookAuthor">Auteur</label>
+            <input class="input" id="bookAuthor" placeholder="Ex : James Clear" />
+          </div>
+          <div class="field">
+            <label for="bookCategory">Rayon</label>
+            <select class="select" id="bookCategory">
+              <option>État d'esprit</option>
+              <option>Habitudes et discipline</option>
+              <option>Leadership</option>
+              <option>Business et argent</option>
+              <option>Communication</option>
+              <option>Couple et famille</option>
+              <option>Foi chrétienne</option>
+              <option>Autres</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="bookPrice">Prix (FCFA)</label>
+              <input class="input" id="bookPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex : 10000" />
+              <div class="helper">Vide ou 0 = « Prix sur demande »</div>
+            </div>
+            <div class="field">
+              <label for="bookStock">Quantité en stock</label>
+              <input class="input" id="bookStock" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex : 5" />
+              <div class="helper">0 = « Sur commande »</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bookDesc">Description en français</label>
+            <textarea class="textarea" id="bookDesc" placeholder="Résumé court du livre pour les clients..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="drawer-footer">
+        <button class="btn btn-danger-ghost" id="deleteBookBtn" type="button" style="display:none">Supprimer</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button class="btn btn-outline" id="cancelEditBtn" type="button">Annuler</button>
+          <button class="btn btn-success" id="saveBookBtn" type="submit" form="bookForm">Enregistrer</button>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <footer>
-    <strong>Precious Bookshop</strong> — Livres en anglais, au Bénin. Commandes sur WhatsApp :
-    <a href="https://wa.me/22961763010" target="_blank" rel="noopener">+229 61763010</a>
-  </footer>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, doc, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBPwTxoK_JK0hUR6QInGzigZdrxdYQNlPU",
@@ -499,427 +253,338 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
-    const WHATSAPP_NUMBER = "22961763010";
+    const $ = (id) => document.getElementById(id);
 
     let allBooks = [];
-    let selectedCategory = "Toutes";
-    let cart = [];
-    try {
-      const saved = JSON.parse(localStorage.getItem("pb_cart") || "[]");
-      if (Array.isArray(saved)) cart = saved;
-    } catch {
-      cart = [];
-    }
-    let lastWaUrl = "";
+    let currentFilter = "all";
+    let unsubscribeBooks = null;
     let toastTimer = null;
-    let cardObserver = null;
-
-    const CATEGORY_COLORS = [
-      ["#10243A", "#1e4b75"], ["#2e266d", "#4f46e5"], ["#134e4a", "#0f766e"],
-      ["#7c2d12", "#b45309"], ["#4c1d95", "#6d28d9"], ["#1e3a5f", "#2563eb"]
-    ];
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-    function normalize(t) {
-      return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
-    function isValidImageUrl(url) {
-      return typeof url === "string" && /^(https?:\/\/|data:image\/(jpeg|jpg|png|webp|gif);base64,)/i.test(url.trim());
-    }
-    function getGradient(cat) {
-      let h = 0;
-      for (let i = 0; i < (cat || "").length; i++) h = cat.charCodeAt(i) + ((h << 5) - h);
-      const p = CATEGORY_COLORS[Math.abs(h) % CATEGORY_COLORS.length];
-      return `linear-gradient(135deg, ${p[0]}, ${p[1]})`;
-    }
-    function formatFCFA(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA"; }
-    function getStockNum(b) {
-      if (b.stock === null || b.stock === undefined || b.stock === "") return 0;
-      const s = Number(b.stock);
-      return isNaN(s) ? 0 : Math.max(0, Math.trunc(s));
-    }
-    function isInStock(b) { return getStockNum(b) > 0; }
+    // "keep" = laisser la photo intacte | "set" = enregistrer la nouvelle | "remove" = supprimer la photo
+    let pendingImageState = "keep";
+    let pendingCompressedImage = "";
+    let isCompressing = false;
 
     function showToast(msg) {
-      const t = document.getElementById("toast");
+      const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     }
+    const escapeHtml = (str) => String(str ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const formatFCFA = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    const normalize = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const isValidImg = (url) => typeof url === "string" && /^(https?:\/\/|data:image\/(jpeg|jpg|png|webp|gif);base64,)/i.test(url.trim());
 
-    function syncCartWithCatalog() {
-      if (!cart.length) return;
-      let changed = false;
-      let removedCount = 0;
-      let updatedCount = 0;
-      const nextCart = [];
+    function encodeCanvasOptimized(img, maxW, maxH, webpQ, jpegQ) {
+      let { naturalWidth: width, naturalHeight: height } = img;
+      const ratio = Math.min(maxW / width, maxH / height, 1);
+      width = Math.max(1, Math.round(width * ratio));
+      height = Math.max(1, Math.round(height * ratio));
 
-      for (const item of cart) {
-        if (!item || typeof item !== "object" || !item.id) { changed = true; continue; }
-        const b = allBooks.find(x => x.docId === item.id);
-        if (!b) {
-          changed = true;
-          removedCount++;
-          continue;
-        }
-        const price = Number(b.price) || 0;
-        if (price <= 0) {
-          changed = true;
-          removedCount++;
-          continue;
-        }
-        const stock = getStockNum(b);
-        const inStock = stock > 0;
-        let qty = Math.max(1, Math.trunc(Number(item.qty) || 1));
-        if (inStock && qty > stock) qty = stock;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
 
-        if (item.price !== price || item.title !== b.title || item.inStock !== inStock || item.qty !== qty) {
-          changed = true;
-          updatedCount++;
-        }
-        nextCart.push({
-          id: item.id,
-          title: b.title || "",
-          price,
-          qty,
-          inStock
-        });
-      }
-
-      if (changed) {
-        cart = nextCart;
-        saveCart(false);
-        const drawerOpen = document.getElementById("cartDrawer").classList.contains("open");
-        const showingConfirm = Boolean(document.querySelector("#cartItems .wa-confirm-box"));
-        if (drawerOpen && !showingConfirm) renderCart();
-        if (removedCount > 0) showToast("Panier mis à jour : livre retiré ou prix modifié");
-        else if (updatedCount > 0) showToast("Panier mis à jour selon le catalogue");
-      }
+      const webpUrl = canvas.toDataURL("image/webp", webpQ);
+      const jpegUrl = canvas.toDataURL("image/jpeg", jpegQ);
+      const useWebp = webpUrl.startsWith("data:image/webp") && webpUrl.length < jpegUrl.length;
+      return { dataUrl: useWebp ? webpUrl : jpegUrl, format: useWebp ? "WebP" : "JPEG" };
     }
 
-    onSnapshot(collection(db, "books"), (snap) => {
-      allBooks = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-      allBooks.sort((a, b) => {
-        const aStock = isInStock(a) ? 1 : 0;
-        const bStock = isInStock(b) ? 1 : 0;
-        if (bStock !== aStock) return bStock - aStock;
-        const aPriced = (Number(a.price) || 0) > 0 ? 1 : 0;
-        const bPriced = (Number(b.price) || 0) > 0 ? 1 : 0;
-        if (bPriced !== aPriced) return bPriced - aPriced;
-        return (a.title || "").localeCompare(b.title || "", "fr");
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith("image/")) {
+          reject(new Error("Fichier non reconnu comme une image"));
+          return;
+        }
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("Format d'image non pris en charge"));
+        };
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          try {
+            let result = encodeCanvasOptimized(img, 280, 420, 0.74, 0.72);
+            if (result.dataUrl.length > 65000) {
+              result = encodeCanvasOptimized(img, 240, 360, 0.6, 0.58);
+            }
+            const kb = Math.max(1, Math.round((result.dataUrl.length * 0.75) / 1024));
+            resolve({ ...result, kb });
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = objectUrl;
       });
-      syncCartWithCatalog();
-      renderCategories();
-      renderBooks();
-    }, () => {
-      document.getElementById("catalogContainer").innerHTML =
-        `<div class="state-box"><h3>Erreur de connexion à la base</h3><p>Vérifiez votre connexion internet ou rechargez la page.</p></div>`;
+    }
+
+    $("pickImageBtn").addEventListener("click", () => $("bookImageFile").click());
+
+    $("bookImageFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      isCompressing = true;
+      $("saveBookBtn").disabled = true;
+      $("imageStatus").textContent = "Compression en cours...";
+      try {
+        const { dataUrl, format, kb } = await compressImageToDataUrl(file);
+        pendingImageState = "set";
+        pendingCompressedImage = dataUrl;
+        $("coverPreview").innerHTML = `<img src="${dataUrl}" alt="Aperçu" />`;
+        $("pickImageBtn").textContent = "Changer la photo";
+        $("removeImageBtn").style.display = "inline-flex";
+        $("imageStatus").textContent = `Photo prête en ${format} (~${kb} Ko). Cliquez sur Enregistrer.`;
+      } catch {
+        $("bookImageFile").value = "";
+        $("imageStatus").textContent = "Format non pris en charge (utilisez JPG, PNG ou WebP).";
+        showToast("Impossible de lire cette image");
+      } finally {
+        isCompressing = false;
+        $("saveBookBtn").disabled = false;
+      }
     });
 
-    function renderCategories() {
-      const bar = document.getElementById("categoriesBar");
-      const cats = ["Toutes", ...new Set(allBooks.map(b => b.category || "Autres").sort((a, b) => a.localeCompare(b, "fr")))];
-      if (!cats.includes(selectedCategory)) selectedCategory = "Toutes";
-      bar.innerHTML = cats.map(c =>
-        `<button class="cat-pill ${c === selectedCategory ? "active" : ""}" type="button" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-      ).join("");
-      bar.querySelectorAll(".cat-pill").forEach(btn => {
-        btn.addEventListener("click", () => { selectedCategory = btn.dataset.cat; renderCategories(); renderBooks(); });
-      });
+    $("removeImageBtn").addEventListener("click", () => {
+      pendingImageState = "remove";
+      pendingCompressedImage = "";
+      $("bookImageFile").value = "";
+      $("coverPreview").textContent = "Aucune photo";
+      $("pickImageBtn").textContent = "Choisir une photo";
+      $("removeImageBtn").style.display = "none";
+      $("imageStatus").textContent = "Photo retirée. Cliquez sur Enregistrer pour valider.";
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        $("loginScreen").style.display = "none";
+        $("appScreen").classList.add("active");
+        if (!unsubscribeBooks) {
+          unsubscribeBooks = onSnapshot(collection(db, "books"), (snap) => {
+            allBooks = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+            allBooks.sort((a, b) => (a.title || "").localeCompare(b.title || "", "fr"));
+            updateTabCounts();
+            renderBooks();
+          }, () => {
+            $("booksList").innerHTML = `<div class="empty-state">Impossible de charger le catalogue. Vérifiez votre connexion ou vos droits d'accès, puis rechargez la page.</div>`;
+          });
+        }
+      } else {
+        $("loginScreen").style.display = "flex";
+        $("appScreen").classList.remove("active");
+        closeDrawer();
+        if (unsubscribeBooks) { unsubscribeBooks(); unsubscribeBooks = null; }
+      }
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+      $("loginBtn").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+        $("loginPassword").value = "";
+      } catch (error) {
+        $("loginError").textContent = error.code === "auth/network-request-failed"
+          ? "Pas de connexion internet. Réessayez."
+          : error.code === "auth/too-many-requests"
+          ? "Trop de tentatives. Patientez quelques minutes."
+          : "E-mail ou mot de passe incorrect.";
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    });
+
+    $("resetPassBtn").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      if (!email) { $("loginError").textContent = "Entrez d'abord votre adresse e-mail."; return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("E-mail de réinitialisation envoyé !");
+        $("loginError").textContent = "";
+      } catch {
+        $("loginError").textContent = "Impossible d'envoyer l'e-mail.";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    function updateTabCounts() {
+      const inStock = allBooks.filter(b => (Number(b.stock) || 0) > 0).length;
+      const noPrice = allBooks.filter(b => (Number(b.price) || 0) <= 0).length;
+      const map = { all: `Tous (${allBooks.length})`, instock: `En stock (${inStock})`, zero: `Stock à zéro (${allBooks.length - inStock})`, noprice: `Sans prix (${noPrice})` };
+      document.querySelectorAll(".tab-pill").forEach(btn => btn.textContent = map[btn.dataset.filter]);
     }
 
-    function observeCards() {
-      if (cardObserver) {
-        cardObserver.disconnect();
-        cardObserver = null;
-      }
-      const cards = document.querySelectorAll(".book-card");
-      if (!("IntersectionObserver" in window)) {
-        cards.forEach(c => c.classList.add("visible"));
-        return;
-      }
-      cardObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      cards.forEach(c => cardObserver.observe(c));
-    }
+    document.querySelectorAll(".tab-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".tab-pill").forEach(x => x.classList.toggle("active", x === btn));
+        renderBooks();
+      });
+    });
+
+    $("searchInput").addEventListener("input", renderBooks);
 
     function renderBooks() {
-      const rawQuery = document.getElementById("searchInput").value.trim();
-      const q = normalize(rawQuery);
-      const pricedOnly = document.getElementById("pricedOnlyToggle").checked;
-      const inStockOnly = document.getElementById("inStockOnlyToggle").checked;
-      const container = document.getElementById("catalogContainer");
-
+      const q = normalize($("searchInput").value.trim());
+      const container = $("booksList");
       const filtered = allBooks.filter(b => {
+        const stock = Number(b.stock) || 0;
         const price = Number(b.price) || 0;
-        if (selectedCategory !== "Toutes" && (b.category || "Autres") !== selectedCategory) return false;
-        if (pricedOnly && price <= 0) return false;
-        if (inStockOnly && !isInStock(b)) return false;
-        if (q && !normalize(`${b.title || ""} ${b.author || ""} ${b.category || ""}`).includes(q)) return false;
-        return true;
+        if (currentFilter === "instock" && stock <= 0) return false;
+        if (currentFilter === "zero" && stock > 0) return false;
+        if (currentFilter === "noprice" && price > 0) return false;
+        return !q || normalize(`${b.title || ""} ${b.author || ""} ${b.category || ""}`).includes(q);
       });
 
-      document.getElementById("resultsCount").textContent = `${filtered.length} livre(s) affiché(s) sur ${allBooks.length}`;
-      if (allBooks.length === 0) {
-        container.innerHTML = `<div class="state-box"><h3>Catalogue vide pour le moment</h3></div>`;
-        return;
-      }
       if (filtered.length === 0) {
-        const askMsg = encodeURIComponent(`Bonjour Precious Bookshop, je cherche le livre : "${rawQuery}". Est-il disponible sur commande ?`);
-        container.innerHTML = `<div class="state-box">
-          <h3>Ce livre n'est pas encore au catalogue</h3>
-          <p style="margin-bottom:14px;">Demandez-le à la boutique, elle vous dira si elle peut le trouver.</p>
-          <a class="hero-btn hero-btn-primary" href="https://wa.me/${WHATSAPP_NUMBER}?text=${askMsg}" target="_blank" rel="noopener">Demander sur WhatsApp</a>
-        </div>`;
+        container.innerHTML = `<div class="empty-state">Aucun livre ne correspond à ce filtre.</div>`;
         return;
       }
 
-      container.innerHTML = `<div class="books-grid">${filtered.map((b, idx) => {
+      container.innerHTML = filtered.map(b => {
         const price = Number(b.price) || 0;
-        const stock = getStockNum(b);
-        const inStock = stock > 0;
-        const hasValidUrl = isValidImageUrl(b.image);
-        const safeImg = hasValidUrl ? escapeHtml(b.image.trim()) : "";
-        const safeTitle = escapeHtml(b.title || "");
-        const safeAuthor = escapeHtml(b.author || "Auteur non précisé");
-        const safeCat = escapeHtml(b.category || "Autres");
-        const delay = Math.min(idx * 45, 360);
-
-        const priceHtml = price > 0
-          ? `<span class="price ${inStock ? "in-stock" : ""}">${formatFCFA(price)}</span>`
-          : `<span class="price missing">Prix sur demande</span>`;
-        const stockHtml = inStock
-          ? `<span class="stock-label ok">${stock} en stock</span>`
-          : `<span class="stock-label">Sur commande</span>`;
-        const actionBtn = inStock
-          ? (price > 0
-              ? `<button class="btn btn-primary" type="button" data-add="${escapeHtml(b.docId)}">Ajouter</button>`
-              : `<a class="btn btn-order" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour Precious Bookshop, quel est le prix du livre "${b.title}" ?`)}" target="_blank" rel="noopener">Demander le prix</a>`)
-          : (price > 0
-              ? `<button class="btn btn-order" type="button" data-add="${escapeHtml(b.docId)}">Commander</button>`
-              : `<a class="btn btn-order" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour Precious Bookshop, quel est le prix du livre "${b.title}" ?`)}" target="_blank" rel="noopener">Demander le prix</a>`);
-
+        const stock = Number(b.stock) || 0;
+        const image = String(b.image || "").trim();
+        const fallback = escapeHtml((b.title || "PB").slice(0, 14));
         return `
-          <article class="book-card" style="animation-delay:${delay}ms">
-            <div class="book-cover" style="background:${getGradient(b.category)}">
-              ${hasValidUrl ? `<img src="${safeImg}" alt="${safeTitle}" loading="lazy" />` : ""}
-              <span class="cover-cat">${safeCat}</span>
-              <div class="cover-title">${safeTitle}</div>
-            </div>
-            <div class="book-body">
-              <div class="book-title">${safeTitle}</div>
-              <div class="book-author">${safeAuthor}</div>
-              <div class="book-meta">${priceHtml}${stockHtml}</div>
-              <div class="card-actions">
-                <button class="btn btn-outline" type="button" data-detail="${escapeHtml(b.docId)}">Détails</button>
-                ${actionBtn}
+          <div class="book-row" tabindex="0" role="button" data-id="${escapeHtml(b.docId)}">
+            <div class="thumb" data-fallback="${fallback}">${isValidImg(image) ? `<img src="${escapeHtml(image)}" alt="" loading="lazy" />` : fallback}</div>
+            <div class="row-info">
+              <div class="row-title">${escapeHtml(b.title || "Sans titre")}</div>
+              <div class="row-meta">${escapeHtml(b.author || "Auteur non précisé")} • ${escapeHtml(b.category || "Autres")}</div>
+              <div class="row-badges">
+                <span class="badge ${price > 0 ? "badge-price" : "badge-noprice"}">${price > 0 ? formatFCFA(price) : "Prix à saisir"}</span>
+                <span class="badge ${stock > 0 ? "badge-stock" : "badge-zero"}">${stock > 0 ? `${stock} en stock` : "Stock : 0"}</span>
               </div>
             </div>
-          </article>`;
-      }).join("")}</div>`;
-
-      observeCards();
-
-      container.querySelectorAll(".book-cover img").forEach(img => {
-        const cover = img.closest(".book-cover");
-        const markLoaded = () => {
-          if (img.naturalWidth > 0) cover?.classList.add("has-cover");
-          else { img.remove(); cover?.classList.remove("has-cover"); }
-        };
-        const markError = () => { img.remove(); cover?.classList.remove("has-cover"); };
-        if (img.complete) markLoaded();
-        else { img.addEventListener("load", markLoaded); img.addEventListener("error", markError); }
-      });
-
-      container.querySelectorAll("[data-detail]").forEach(btn => btn.addEventListener("click", () => openDetail(btn.dataset.detail)));
-      container.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.add)));
-    }
-
-    function openDetail(id) {
-      const b = allBooks.find(x => x.docId === id);
-      if (!b) return;
-      const price = Number(b.price) || 0;
-      const stock = getStockNum(b);
-      const inStock = stock > 0;
-      const coverHtml = isValidImageUrl(b.image)
-        ? `<div class="modal-cover-wrap"><img id="modalCoverImg" src="${escapeHtml(b.image.trim())}" alt="${escapeHtml(b.title || "")}" /></div>`
-        : "";
-      const actionHtml = price > 0
-        ? `<button class="btn ${inStock ? "btn-primary" : "btn-order"}" type="button" style="width:100%;padding:12px;font-size:0.92rem;" id="modalAddBtn">${inStock ? "Ajouter au panier" : "Commander ce livre"}</button>`
-        : `<a class="btn btn-order" style="width:100%;padding:12px;font-size:0.92rem;display:block;text-align:center;text-decoration:none;" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour Precious Bookshop, quel est le prix du livre "${b.title}" ?`)}" target="_blank" rel="noopener">Demander le prix sur WhatsApp</a>`;
-
-      document.getElementById("modalContent").innerHTML = `
-        ${coverHtml}
-        <span style="font-size:0.75rem;font-weight:700;color:#526273;display:block;margin-bottom:6px;">${escapeHtml(b.category || "Autres")}</span>
-        <h2>${escapeHtml(b.title || "")}</h2>
-        <div style="color:#526273;margin-bottom:12px;font-size:0.9rem;">${escapeHtml(b.author || "Auteur non précisé")}</div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="price ${inStock ? "in-stock" : (price > 0 ? "" : "missing")}">${price > 0 ? formatFCFA(price) : "Prix sur demande"}</span>
-          <span class="stock-label ${inStock ? "ok" : ""}">${inStock ? `${stock} en stock` : "Sur commande"}</span>
-        </div>
-        <div class="desc">${escapeHtml(b.description || "La description de ce livre sera bientôt ajoutée.")}</div>
-        ${actionHtml}`;
-
-      const mImg = document.getElementById("modalCoverImg");
-      if (mImg) mImg.addEventListener("error", () => mImg.parentElement?.remove());
-
-      document.getElementById("detailModal").classList.add("open");
-      const mBtn = document.getElementById("modalAddBtn");
-      if (mBtn) mBtn.onclick = () => { addToCart(id); document.getElementById("detailModal").classList.remove("open"); };
-    }
-
-    function saveCart(animate = false) {
-      localStorage.setItem("pb_cart", JSON.stringify(cart));
-      const badge = document.getElementById("cartCount");
-      badge.textContent = cart.reduce((s, i) => s + i.qty, 0);
-      if (animate) {
-        badge.classList.remove("bump");
-        void badge.offsetWidth;
-        badge.classList.add("bump");
-      }
-    }
-
-    function addToCart(id) {
-      const b = allBooks.find(x => x.docId === id);
-      const price = Number(b?.price) || 0;
-      if (!b || price <= 0) return;
-      const stock = getStockNum(b);
-      const inStock = stock > 0;
-      const ex = cart.find(i => i.id === id);
-
-      if (ex) {
-        if (inStock && ex.qty >= stock) {
-          showToast(`Stock max atteint (${stock} dispo)`);
-          return;
-        }
-        ex.qty++;
-        ex.price = price;
-        ex.title = b.title || "";
-        ex.inStock = inStock;
-      } else {
-        cart.push({ id, title: b.title || "", price, qty: 1, inStock });
-      }
-      saveCart(true);
-      renderCart();
-      showToast(`« ${b.title} » ajouté au panier`);
-      document.getElementById("cartDrawer").classList.add("open");
-    }
-
-    function renderCart() {
-      const el = document.getElementById("cartItems");
-      const footer = document.getElementById("cartFooter");
-      const btn = document.getElementById("checkoutBtn");
-      footer.style.display = "";
-
-      if (!cart.length) {
-        el.innerHTML = `<p style="color:#526273;text-align:center;margin-top:44px;">Votre panier est vide.<br><small>Ajoutez un livre pour commencer votre commande.</small></p>`;
-        document.getElementById("cartTotal").textContent = "0 FCFA";
-        btn.disabled = true; return;
-      }
-      let total = 0;
-      el.innerHTML = cart.map(i => {
-        const b = allBooks.find(x => x.docId === i.id);
-        const stock = b ? getStockNum(b) : 0;
-        const inStock = b ? stock > 0 : i.inStock;
-        const atMax = inStock && i.qty >= stock;
-        total += i.price * i.qty;
-        return `<div class="cart-item">
-          <div class="cart-item-top">
-            <div>
-              <strong>${escapeHtml(i.title)}</strong><br>
-              <span class="cart-item-status ${inStock ? "in-stock" : ""}">${inStock ? `${stock} en stock` : "Sur commande"}</span>
-            </div>
-            <button class="cart-item-remove" type="button" data-rm="${escapeHtml(i.id)}">Retirer</button>
-          </div>
-          <div class="cart-item-bottom">
-            <div class="qty-ctrl">
-              <button type="button" data-q="-1" data-id="${escapeHtml(i.id)}" aria-label="Diminuer">-</button>
-              <span>${i.qty}</span>
-              <button type="button" data-q="1" data-id="${escapeHtml(i.id)}" ${atMax ? "disabled" : ""} aria-label="Augmenter">+</button>
-            </div>
-            <strong>${formatFCFA(i.price * i.qty)}</strong>
-          </div></div>`;
+          </div>`;
       }).join("");
-      document.getElementById("cartTotal").textContent = formatFCFA(total);
-      btn.disabled = false;
 
-      el.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { cart = cart.filter(x => x.id !== b.dataset.rm); saveCart(true); renderCart(); });
-      el.querySelectorAll("[data-q]").forEach(btnQ => btnQ.onclick = () => {
-        const it = cart.find(x => x.id === btnQ.dataset.id);
-        if (!it) return;
-        const delta = Number(btnQ.dataset.q);
-        const b = allBooks.find(x => x.docId === it.id);
-        const stock = b ? getStockNum(b) : 0;
-        if (delta > 0 && stock > 0 && it.qty >= stock) {
-          showToast(`Stock max atteint (${stock} en stock)`);
-          return;
-        }
-        it.qty += delta;
-        if (it.qty <= 0) cart = cart.filter(x => x.id !== it.id);
-        saveCart(true); renderCart();
+      container.querySelectorAll(".thumb img").forEach(img => {
+        img.addEventListener("error", () => {
+          const thumb = img.closest(".thumb");
+          if (thumb) thumb.textContent = thumb.dataset.fallback || "PB";
+        });
+      });
+
+      container.querySelectorAll(".book-row").forEach(row => {
+        row.addEventListener("click", () => openDrawer(row.dataset.id));
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(row.dataset.id); }
+        });
       });
     }
 
-    document.getElementById("checkoutBtn").onclick = () => {
-      const name = document.getElementById("custName").value.trim();
-      const city = document.getElementById("custCity").value.trim();
-      const note = document.getElementById("custNote").value.trim();
-      if (!name || !city) { showToast("Renseignez votre nom et ville / quartier"); return; }
-      let total = 0;
-      const lines = cart.map(i => {
-        const b = allBooks.find(x => x.docId === i.id);
-        const statusTxt = (b ? getStockNum(b) > 0 : i.inStock) ? "en stock" : "sur commande";
-        total += i.price * i.qty;
-        return `- ${i.title} (x${i.qty}) : ${formatFCFA(i.price * i.qty)}, ${statusTxt}`;
-      });
-      let msg = `Bonjour Precious Bookshop,\nJe souhaite commander :\n\n${lines.join("\n")}\n\nTotal estimé : ${formatFCFA(total)}\nNom : ${name}\nVille / Quartier : ${city}`;
-      if (note) msg += `\nNote : ${note}`;
-      lastWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(lastWaUrl, "_blank", "noopener");
+    const drawer = $("editDrawer");
+    function closeDrawer() { drawer.classList.remove("open"); }
+    $("closeDrawerBtn").onclick = closeDrawer;
+    $("cancelEditBtn").onclick = closeDrawer;
+    $("addBookBtn").onclick = () => openDrawer();
+    drawer.onclick = (e) => { if (e.target === drawer) closeDrawer(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
-      document.getElementById("cartFooter").style.display = "none";
-      document.getElementById("cartItems").innerHTML = `
-        <div class="wa-confirm-box">
-          <h4>Votre commande est prête dans WhatsApp</h4>
-          <p style="font-size:0.86rem;color:#526273;">Appuyez sur <strong>Envoyer</strong> dans la conversation. La boutique vous répond pour confirmer le délai, la livraison et le paiement.</p>
-          <a class="btn btn-primary" style="text-decoration:none;display:block;" href="${escapeHtml(lastWaUrl)}" target="_blank" rel="noopener">Rouvrir WhatsApp</a>
-          <button class="btn btn-outline" type="button" id="clearCartAfterWaBtn">J'ai envoyé, vider mon panier</button>
-          <button class="btn btn-outline" type="button" id="backToCartBtn">Modifier le panier</button>
-        </div>`;
-      document.getElementById("clearCartAfterWaBtn").onclick = () => {
-        cart = [];
-        saveCart();
-        renderCart();
+    function openDrawer(id) {
+      const b = id ? allBooks.find(x => x.docId === id) : {};
+      if (!b) return;
+      pendingImageState = "keep";
+      pendingCompressedImage = "";
+      isCompressing = false;
+      $("saveBookBtn").disabled = false;
+      $("bookImageFile").value = "";
+
+      $("drawerTitle").textContent = id ? "Modifier le livre" : "Ajouter un livre";
+      $("bookId").value = id || "";
+      $("bookTitle").value = b.title || "";
+      $("bookAuthor").value = b.author || "";
+      const select = $("bookCategory");
+      const category = b.category || "État d'esprit";
+      if (![...select.options].some(o => o.value === category)) select.add(new Option(category, category));
+      select.value = category;
+      $("bookPrice").value = Number(b.price) > 0 ? Number(b.price) : "";
+      $("bookStock").value = Number(b.stock) || 0;
+      $("bookDesc").value = b.description || "";
+
+      const imgUrl = String(b.image || "").trim();
+      if (isValidImg(imgUrl)) {
+        $("coverPreview").innerHTML = `<img id="previewCurrentImg" src="${escapeHtml(imgUrl)}" alt="Couverture actuelle" />`;
+        $("previewCurrentImg").addEventListener("error", () => {
+          $("coverPreview").textContent = "Aucune photo";
+        });
+        $("pickImageBtn").textContent = "Changer la photo";
+        $("removeImageBtn").style.display = "inline-flex";
+        $("imageStatus").textContent = "PNG, JPG ou WebP — compressée automatiquement (WebP / JPEG).";
+      } else {
+        $("coverPreview").textContent = "Aucune photo";
+        $("pickImageBtn").textContent = "Choisir une photo";
+        $("removeImageBtn").style.display = imgUrl ? "inline-flex" : "none";
+        $("imageStatus").textContent = imgUrl
+          ? "Lien d'image invalide — choisissez une photo ou retirez-le."
+          : "PNG, JPG ou WebP — compressée automatiquement (WebP / JPEG).";
+      }
+
+      $("deleteBookBtn").style.display = id ? "inline-flex" : "none";
+      drawer.classList.add("open");
+    }
+
+    $("bookForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const saveBtn = $("saveBookBtn");
+      if (saveBtn.disabled || isCompressing) return;
+      const title = $("bookTitle").value.trim();
+      if (!title) { showToast("Le titre est obligatoire"); return; }
+      const id = $("bookId").value;
+      const data = {
+        title,
+        author: $("bookAuthor").value.trim(),
+        category: $("bookCategory").value,
+        price: Math.max(0, Number($("bookPrice").value) || 0),
+        stock: Math.max(0, Math.trunc(Number($("bookStock").value) || 0)),
+        description: $("bookDesc").value.trim()
       };
-      document.getElementById("backToCartBtn").onclick = () => renderCart();
+      if (pendingImageState === "set") {
+        data.image = pendingCompressedImage;
+      } else if (pendingImageState === "remove" || !id) {
+        data.image = "";
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Enregistrement...";
+      try {
+        if (id) await updateDoc(doc(db, "books", id), data);
+        else await addDoc(collection(db, "books"), data);
+        showToast(id ? "Livre mis à jour !" : "Livre ajouté au catalogue !");
+        closeDrawer();
+      } catch {
+        showToast("Erreur lors de l'enregistrement");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Enregistrer";
+      }
     };
 
-    document.getElementById("searchInput").oninput = renderBooks;
-    document.getElementById("pricedOnlyToggle").onchange = renderBooks;
-    document.getElementById("inStockOnlyToggle").onchange = renderBooks;
-    document.getElementById("closeModalBtn").onclick = () => document.getElementById("detailModal").classList.remove("open");
-    document.getElementById("detailModal").onclick = e => { if (e.target.id === "detailModal") e.target.classList.remove("open"); };
-    document.getElementById("openCartBtn").onclick = () => { renderCart(); document.getElementById("cartDrawer").classList.add("open"); };
-    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartDrawer").classList.remove("open");
-    document.getElementById("cartDrawer").onclick = e => { if (e.target.id === "cartDrawer") e.target.classList.remove("open"); };
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.getElementById("detailModal").classList.remove("open");
-        document.getElementById("cartDrawer").classList.remove("open");
+    $("deleteBookBtn").onclick = async () => {
+      const id = $("bookId").value;
+      if (!id || !confirm("Supprimer définitivement ce livre du catalogue ?")) return;
+      try {
+        await deleteDoc(doc(db, "books", id));
+        showToast("Livre supprimé");
+        closeDrawer();
+      } catch {
+        showToast("Erreur lors de la suppression");
       }
-    });
-    saveCart();
+    };
   </script>
 </body>
 </html>
