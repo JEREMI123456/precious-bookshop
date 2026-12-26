@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10243A" />
+  <meta name="description" content="Catalogue en ligne Precious Bookshop — Livres en anglais et développement personnel au Bénin. Commandez directement sur WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Precious Bookshop" />
+  <meta property="og:title" content="Precious Bookshop — Livres en anglais au Bénin" />
+  <meta property="og:description" content="Parcourez nos livres en anglais (en stock ou sur commande), composez votre panier et envoyez votre commande directement sur WhatsApp." />
+  <meta property="og:url" content="https://jeremi123456.github.io/precious-bookshop/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243A'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23FFC72C'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%2310243A'%3EPB%3C/text%3E%3C/svg%3E" />
   <title>Precious Bookshop — Catalogue en ligne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,8 +169,10 @@
       width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid var(--border);
       border-radius: var(--radius-sm); font-size: 0.92rem; font-family: inherit;
       background: #f8fafc; color: var(--text); outline: none;
+      appearance: none; -webkit-appearance: none;
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
+    .search-input::-webkit-search-cancel-button { cursor: pointer; }
     .search-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(16, 36, 58, 0.08); }
     .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .toggle-chip {
@@ -265,7 +277,8 @@
       background: var(--primary); color: #fff; padding: 11px 18px; border-radius: 999px;
       font-size: 0.85rem; font-weight: 700; box-shadow: 0 12px 28px rgba(16, 36, 58, 0.28);
       z-index: 100; opacity: 0; pointer-events: none;
-      transition: transform 0.38s var(--ease-spring), opacity 0.25s ease; white-space: nowrap;
+      transition: transform 0.38s var(--ease-spring), opacity 0.25s ease;
+      width: max-content; max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -293,10 +306,14 @@
     }
     .modal-cover-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .modal h2 { font-family: var(--font-display); color: var(--primary); font-size: 1.35rem; padding-right: 32px; margin-bottom: 4px; }
-    .modal .desc { margin: 14px 0 18px; font-size: 0.9rem; color: var(--text); background: var(--primary-soft); padding: 12px; border-radius: 8px; }
+    .modal .desc {
+      margin: 14px 0 18px; font-size: 0.9rem; color: var(--text);
+      background: var(--primary-soft); padding: 12px; border-radius: 8px;
+      white-space: pre-line;
+    }
 
     .drawer {
-      background: #fff; width: 100%; max-width: 420px; height: 100%;
+      background: #fff; width: 100%; max-width: 420px; height: 100%; height: 100dvh;
       display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(16, 36, 58, 0.22);
       animation: slideInRight 0.34s var(--ease-out);
     }
@@ -408,7 +425,7 @@
       <div class="search-row">
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">&#128269;</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="Titre, auteur ou rayon..." />
+          <input type="search" id="searchInput" class="search-input" aria-label="Rechercher un livre" placeholder="Titre, auteur ou rayon..." />
         </div>
         <div class="filter-chips">
           <label class="toggle-chip">
@@ -487,9 +504,16 @@
 
     let allBooks = [];
     let selectedCategory = "Toutes";
-    let cart = JSON.parse(localStorage.getItem("pb_cart") || "[]");
+    let cart = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("pb_cart") || "[]");
+      if (Array.isArray(saved)) cart = saved;
+    } catch {
+      cart = [];
+    }
     let lastWaUrl = "";
     let toastTimer = null;
+    let cardObserver = null;
 
     const CATEGORY_COLORS = [
       ["#10243A", "#1e4b75"], ["#2e266d", "#4f46e5"], ["#134e4a", "#0f766e"],
@@ -500,9 +524,11 @@
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-    // Accepte les liens https:// ET les images compressées data:image/...
+    function normalize(t) {
+      return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
     function isValidImageUrl(url) {
-      return typeof url === "string" && /^(https?:\/\/|data:image\/)/i.test(url.trim());
+      return typeof url === "string" && /^(https?:\/\/|data:image\/(jpeg|jpg|png|webp|gif);base64,)/i.test(url.trim());
     }
     function getGradient(cat) {
       let h = 0;
@@ -514,7 +540,7 @@
     function getStockNum(b) {
       if (b.stock === null || b.stock === undefined || b.stock === "") return 0;
       const s = Number(b.stock);
-      return isNaN(s) ? 0 : s;
+      return isNaN(s) ? 0 : Math.max(0, Math.trunc(s));
     }
     function isInStock(b) { return getStockNum(b) > 0; }
 
@@ -523,7 +549,57 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function syncCartWithCatalog() {
+      if (!cart.length) return;
+      let changed = false;
+      let removedCount = 0;
+      let updatedCount = 0;
+      const nextCart = [];
+
+      for (const item of cart) {
+        if (!item || typeof item !== "object" || !item.id) { changed = true; continue; }
+        const b = allBooks.find(x => x.docId === item.id);
+        if (!b) {
+          changed = true;
+          removedCount++;
+          continue;
+        }
+        const price = Number(b.price) || 0;
+        if (price <= 0) {
+          changed = true;
+          removedCount++;
+          continue;
+        }
+        const stock = getStockNum(b);
+        const inStock = stock > 0;
+        let qty = Math.max(1, Math.trunc(Number(item.qty) || 1));
+        if (inStock && qty > stock) qty = stock;
+
+        if (item.price !== price || item.title !== b.title || item.inStock !== inStock || item.qty !== qty) {
+          changed = true;
+          updatedCount++;
+        }
+        nextCart.push({
+          id: item.id,
+          title: b.title || "",
+          price,
+          qty,
+          inStock
+        });
+      }
+
+      if (changed) {
+        cart = nextCart;
+        saveCart(false);
+        const drawerOpen = document.getElementById("cartDrawer").classList.contains("open");
+        const showingConfirm = Boolean(document.querySelector("#cartItems .wa-confirm-box"));
+        if (drawerOpen && !showingConfirm) renderCart();
+        if (removedCount > 0) showToast("Panier mis à jour : livre retiré ou prix modifié");
+        else if (updatedCount > 0) showToast("Panier mis à jour selon le catalogue");
+      }
     }
 
     onSnapshot(collection(db, "books"), (snap) => {
@@ -535,18 +611,20 @@
         const aPriced = (Number(a.price) || 0) > 0 ? 1 : 0;
         const bPriced = (Number(b.price) || 0) > 0 ? 1 : 0;
         if (bPriced !== aPriced) return bPriced - aPriced;
-        return (a.title || "").localeCompare(b.title || "");
+        return (a.title || "").localeCompare(b.title || "", "fr");
       });
+      syncCartWithCatalog();
       renderCategories();
       renderBooks();
     }, () => {
       document.getElementById("catalogContainer").innerHTML =
-        `<div class="state-box"><h3>Erreur de connexion à la base</h3><p>Vérifiez les règles Firestore dans la console Firebase.</p></div>`;
+        `<div class="state-box"><h3>Erreur de connexion à la base</h3><p>Vérifiez votre connexion internet ou rechargez la page.</p></div>`;
     });
 
     function renderCategories() {
       const bar = document.getElementById("categoriesBar");
-      const cats = ["Toutes", ...new Set(allBooks.map(b => b.category || "Autres").sort())];
+      const cats = ["Toutes", ...new Set(allBooks.map(b => b.category || "Autres").sort((a, b) => a.localeCompare(b, "fr")))];
+      if (!cats.includes(selectedCategory)) selectedCategory = "Toutes";
       bar.innerHTML = cats.map(c =>
         `<button class="cat-pill ${c === selectedCategory ? "active" : ""}" type="button" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
       ).join("");
@@ -556,12 +634,16 @@
     }
 
     function observeCards() {
+      if (cardObserver) {
+        cardObserver.disconnect();
+        cardObserver = null;
+      }
       const cards = document.querySelectorAll(".book-card");
       if (!("IntersectionObserver" in window)) {
         cards.forEach(c => c.classList.add("visible"));
         return;
       }
-      const io = new IntersectionObserver((entries, observer) => {
+      cardObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
@@ -569,11 +651,12 @@
           }
         });
       }, { threshold: 0.08 });
-      cards.forEach(c => io.observe(c));
+      cards.forEach(c => cardObserver.observe(c));
     }
 
     function renderBooks() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const rawQuery = document.getElementById("searchInput").value.trim();
+      const q = normalize(rawQuery);
       const pricedOnly = document.getElementById("pricedOnlyToggle").checked;
       const inStockOnly = document.getElementById("inStockOnlyToggle").checked;
       const container = document.getElementById("catalogContainer");
@@ -583,7 +666,7 @@
         if (selectedCategory !== "Toutes" && (b.category || "Autres") !== selectedCategory) return false;
         if (pricedOnly && price <= 0) return false;
         if (inStockOnly && !isInStock(b)) return false;
-        if (q && !`${b.title || ""} ${b.author || ""} ${b.category || ""}`.toLowerCase().includes(q)) return false;
+        if (q && !normalize(`${b.title || ""} ${b.author || ""} ${b.category || ""}`).includes(q)) return false;
         return true;
       });
 
@@ -593,7 +676,7 @@
         return;
       }
       if (filtered.length === 0) {
-        const askMsg = encodeURIComponent(`Bonjour Precious Bookshop, je cherche le livre : "${document.getElementById("searchInput").value.trim()}". Est-il disponible sur commande ?`);
+        const askMsg = encodeURIComponent(`Bonjour Precious Bookshop, je cherche le livre : "${rawQuery}". Est-il disponible sur commande ?`);
         container.innerHTML = `<div class="state-box">
           <h3>Ce livre n'est pas encore au catalogue</h3>
           <p style="margin-bottom:14px;">Demandez-le à la boutique, elle vous dira si elle peut le trouver.</p>
@@ -620,7 +703,9 @@
           ? `<span class="stock-label ok">${stock} en stock</span>`
           : `<span class="stock-label">Sur commande</span>`;
         const actionBtn = inStock
-          ? `<button class="btn btn-primary" type="button" data-add="${escapeHtml(b.docId)}">Ajouter</button>`
+          ? (price > 0
+              ? `<button class="btn btn-primary" type="button" data-add="${escapeHtml(b.docId)}">Ajouter</button>`
+              : `<a class="btn btn-order" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour Precious Bookshop, quel est le prix du livre "${b.title}" ?`)}" target="_blank" rel="noopener">Demander le prix</a>`)
           : (price > 0
               ? `<button class="btn btn-order" type="button" data-add="${escapeHtml(b.docId)}">Commander</button>`
               : `<a class="btn btn-order" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour Precious Bookshop, quel est le prix du livre "${b.title}" ?`)}" target="_blank" rel="noopener">Demander le prix</a>`);
@@ -668,7 +753,7 @@
       const stock = getStockNum(b);
       const inStock = stock > 0;
       const coverHtml = isValidImageUrl(b.image)
-        ? `<div class="modal-cover-wrap"><img src="${escapeHtml(b.image.trim())}" alt="${escapeHtml(b.title || "")}" onerror="this.parentElement.remove()" /></div>`
+        ? `<div class="modal-cover-wrap"><img id="modalCoverImg" src="${escapeHtml(b.image.trim())}" alt="${escapeHtml(b.title || "")}" /></div>`
         : "";
       const actionHtml = price > 0
         ? `<button class="btn ${inStock ? "btn-primary" : "btn-order"}" type="button" style="width:100%;padding:12px;font-size:0.92rem;" id="modalAddBtn">${inStock ? "Ajouter au panier" : "Commander ce livre"}</button>`
@@ -685,6 +770,10 @@
         </div>
         <div class="desc">${escapeHtml(b.description || "La description de ce livre sera bientôt ajoutée.")}</div>
         ${actionHtml}`;
+
+      const mImg = document.getElementById("modalCoverImg");
+      if (mImg) mImg.addEventListener("error", () => mImg.parentElement?.remove());
+
       document.getElementById("detailModal").classList.add("open");
       const mBtn = document.getElementById("modalAddBtn");
       if (mBtn) mBtn.onclick = () => { addToCart(id); document.getElementById("detailModal").classList.remove("open"); };
@@ -715,8 +804,11 @@
           return;
         }
         ex.qty++;
+        ex.price = price;
+        ex.title = b.title || "";
+        ex.inStock = inStock;
       } else {
-        cart.push({ id, title: b.title, price, qty: 1, inStock });
+        cart.push({ id, title: b.title || "", price, qty: 1, inStock });
       }
       saveCart(true);
       renderCart();
@@ -726,7 +818,10 @@
 
     function renderCart() {
       const el = document.getElementById("cartItems");
+      const footer = document.getElementById("cartFooter");
       const btn = document.getElementById("checkoutBtn");
+      footer.style.display = "";
+
       if (!cart.length) {
         el.innerHTML = `<p style="color:#526273;text-align:center;margin-top:44px;">Votre panier est vide.<br><small>Ajoutez un livre pour commencer votre commande.</small></p>`;
         document.getElementById("cartTotal").textContent = "0 FCFA";
@@ -793,18 +888,21 @@
       lastWaUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(lastWaUrl, "_blank", "noopener");
 
+      document.getElementById("cartFooter").style.display = "none";
       document.getElementById("cartItems").innerHTML = `
         <div class="wa-confirm-box">
           <h4>Votre commande est prête dans WhatsApp</h4>
           <p style="font-size:0.86rem;color:#526273;">Appuyez sur <strong>Envoyer</strong> dans la conversation. La boutique vous répond pour confirmer le délai, la livraison et le paiement.</p>
-          <a class="btn btn-primary" style="text-decoration:none;display:block;" href="${lastWaUrl}" target="_blank" rel="noopener">Rouvrir WhatsApp</a>
+          <a class="btn btn-primary" style="text-decoration:none;display:block;" href="${escapeHtml(lastWaUrl)}" target="_blank" rel="noopener">Rouvrir WhatsApp</a>
           <button class="btn btn-outline" type="button" id="clearCartAfterWaBtn">J'ai envoyé, vider mon panier</button>
+          <button class="btn btn-outline" type="button" id="backToCartBtn">Modifier le panier</button>
         </div>`;
       document.getElementById("clearCartAfterWaBtn").onclick = () => {
         cart = [];
         saveCart();
         renderCart();
       };
+      document.getElementById("backToCartBtn").onclick = () => renderCart();
     };
 
     document.getElementById("searchInput").oninput = renderBooks;
@@ -815,6 +913,12 @@
     document.getElementById("openCartBtn").onclick = () => { renderCart(); document.getElementById("cartDrawer").classList.add("open"); };
     document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartDrawer").classList.remove("open");
     document.getElementById("cartDrawer").onclick = e => { if (e.target.id === "cartDrawer") e.target.classList.remove("open"); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("detailModal").classList.remove("open");
+        document.getElementById("cartDrawer").classList.remove("open");
+      }
+    });
     saveCart();
   </script>
 </body>
