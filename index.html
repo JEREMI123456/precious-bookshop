@@ -44,6 +44,9 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    html.overlay-open, body.overlay-open {
+      overflow: hidden;
+    }
     body {
       font-family: var(--font-body);
       background: var(--bg);
@@ -285,6 +288,7 @@
     .modal-backdrop, .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(16, 36, 58, 0.56);
       backdrop-filter: blur(3px); z-index: 60; display: none;
+      overscroll-behavior: contain;
     }
     .modal-backdrop.open { display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s ease; }
     .drawer-backdrop.open { display: flex; justify-content: flex-end; z-index: 70; animation: fadeIn 0.2s ease; }
@@ -292,6 +296,7 @@
     .modal {
       background: #fff; border-radius: 14px; max-width: 520px; width: 100%;
       padding: 22px; position: relative; max-height: 90vh; overflow-y: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
       box-shadow: 0 24px 60px rgba(16, 36, 58, 0.25); animation: popIn 0.32s var(--ease-out);
     }
     .modal-close {
@@ -315,9 +320,9 @@
     .drawer {
       background: #fff; width: 100%; max-width: 420px; height: 100%; height: 100dvh;
       display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(16, 36, 58, 0.22);
-      animation: slideInRight 0.34s var(--ease-out);
+      animation: slideInRight 0.34s var(--ease-out); overscroll-behavior: contain;
     }
-    .drawer-header { padding: 16px 20px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+    .drawer-header { padding: 16px 20px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
     .drawer-header h3 { font-family: var(--font-display); font-size: 1.15rem; }
     .drawer-header button {
       background: rgba(255, 255, 255, 0.14); border: none; color: #fff;
@@ -325,7 +330,7 @@
       transition: background 0.15s, transform 0.2s;
     }
     .drawer-header button:hover { background: rgba(255, 255, 255, 0.25); transform: rotate(90deg); }
-    .drawer-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-items { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
     .cart-item {
       border: 1px solid var(--border); border-radius: 10px; padding: 12px;
       background: #fff; display: flex; flex-direction: column; gap: 8px; animation: fadeUp 0.28s var(--ease-out);
@@ -347,7 +352,7 @@
     .drawer-footer {
       border-top: 1px solid var(--border);
       padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
-      background: #f5f7f9; display: flex; flex-direction: column; gap: 9px;
+      background: #f5f7f9; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
     }
     .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
     .form-field { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; background: #fff; outline: none; transition: border-color 0.2s; }
@@ -502,6 +507,15 @@
     const db = getFirestore(app);
     const WHATSAPP_NUMBER = "22961763010";
 
+    const detailModal = document.getElementById("detailModal");
+    const cartDrawer = document.getElementById("cartDrawer");
+
+    function syncScrollLock() {
+      const anyOpen = detailModal.classList.contains("open") || cartDrawer.classList.contains("open");
+      document.documentElement.classList.toggle("overlay-open", anyOpen);
+      document.body.classList.toggle("overlay-open", anyOpen);
+    }
+
     let allBooks = [];
     let selectedCategory = "Toutes";
     let cart = [];
@@ -594,7 +608,7 @@
       if (changed) {
         cart = nextCart;
         saveCart(false);
-        const drawerOpen = document.getElementById("cartDrawer").classList.contains("open");
+        const drawerOpen = cartDrawer.classList.contains("open");
         const showingConfirm = Boolean(document.querySelector("#cartItems .wa-confirm-box"));
         if (drawerOpen && !showingConfirm) renderCart();
         if (removedCount > 0) showToast("Panier mis à jour : livre retiré ou prix modifié");
@@ -774,9 +788,14 @@
       const mImg = document.getElementById("modalCoverImg");
       if (mImg) mImg.addEventListener("error", () => mImg.parentElement?.remove());
 
-      document.getElementById("detailModal").classList.add("open");
+      detailModal.classList.add("open");
+      syncScrollLock();
       const mBtn = document.getElementById("modalAddBtn");
-      if (mBtn) mBtn.onclick = () => { addToCart(id); document.getElementById("detailModal").classList.remove("open"); };
+      if (mBtn) mBtn.onclick = () => {
+        detailModal.classList.remove("open");
+        addToCart(id);
+        syncScrollLock();
+      };
     }
 
     function saveCart(animate = false) {
@@ -813,7 +832,8 @@
       saveCart(true);
       renderCart();
       showToast(`« ${b.title} » ajouté au panier`);
-      document.getElementById("cartDrawer").classList.add("open");
+      cartDrawer.classList.add("open");
+      syncScrollLock();
     }
 
     function renderCart() {
@@ -908,15 +928,36 @@
     document.getElementById("searchInput").oninput = renderBooks;
     document.getElementById("pricedOnlyToggle").onchange = renderBooks;
     document.getElementById("inStockOnlyToggle").onchange = renderBooks;
-    document.getElementById("closeModalBtn").onclick = () => document.getElementById("detailModal").classList.remove("open");
-    document.getElementById("detailModal").onclick = e => { if (e.target.id === "detailModal") e.target.classList.remove("open"); };
-    document.getElementById("openCartBtn").onclick = () => { renderCart(); document.getElementById("cartDrawer").classList.add("open"); };
-    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartDrawer").classList.remove("open");
-    document.getElementById("cartDrawer").onclick = e => { if (e.target.id === "cartDrawer") e.target.classList.remove("open"); };
+    document.getElementById("closeModalBtn").onclick = () => {
+      detailModal.classList.remove("open");
+      syncScrollLock();
+    };
+    detailModal.onclick = e => {
+      if (e.target.id === "detailModal") {
+        detailModal.classList.remove("open");
+        syncScrollLock();
+      }
+    };
+    document.getElementById("openCartBtn").onclick = () => {
+      renderCart();
+      cartDrawer.classList.add("open");
+      syncScrollLock();
+    };
+    document.getElementById("closeCartBtn").onclick = () => {
+      cartDrawer.classList.remove("open");
+      syncScrollLock();
+    };
+    cartDrawer.onclick = e => {
+      if (e.target.id === "cartDrawer") {
+        cartDrawer.classList.remove("open");
+        syncScrollLock();
+      }
+    };
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        document.getElementById("detailModal").classList.remove("open");
-        document.getElementById("cartDrawer").classList.remove("open");
+        detailModal.classList.remove("open");
+        cartDrawer.classList.remove("open");
+        syncScrollLock();
       }
     });
     saveCart();
